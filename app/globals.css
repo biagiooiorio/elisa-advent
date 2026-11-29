@@ -50,6 +50,380 @@ a:focus-visible,
   outline-offset: 3px;
 }
 
+.entrance-content {
+  min-height: 100%;
+}
+
+.entrance-content.is-entering {
+  animation: entrance-content-enter 1500ms ease-out 800ms both;
+}
+
+.entrance {
+  --door-width: min(320px, 70vw);
+  --door-radius: min(160px, 35vw);
+  --door-height: min(420px, 56dvh);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  appearance: none;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(255, 225, 74, 0.14), transparent 30%),
+    linear-gradient(160deg, #174c3c, #0c2f26);
+  border: 0;
+}
+
+.entrance:disabled {
+  opacity: 1;
+}
+
+.entrance.is-opening {
+  cursor: default;
+  animation: entrance-overlay-out 800ms ease 1550ms both;
+}
+
+.entrance:focus-visible {
+  outline: 4px solid #ffe14a;
+  outline-offset: -12px;
+}
+
+.entrance-camera {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 52%;
+}
+
+.entrance.is-opening .entrance-camera {
+  animation: entrance-camera-zoom 1200ms cubic-bezier(0.7, 0, 0.2, 1) 850ms both;
+}
+
+.entrance-doorway {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 2;
+  display: block;
+  width: var(--door-width);
+  height: var(--door-height);
+  perspective: 1100px;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.entrance-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  opacity: 0.45;
+  background: radial-gradient(circle at 50% 45%, #fffdf8, #ffe14a 55%, #e7bd61);
+  border: 3px solid var(--ink);
+  border-radius: var(--door-radius) var(--door-radius) 0 0;
+  box-shadow: inset 0 0 42px rgba(255, 253, 248, 0.85);
+}
+
+.entrance.is-opening .entrance-light {
+  animation: entrance-glow 1400ms ease-out 350ms both;
+}
+
+.entrance-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  width: 50%;
+  overflow: hidden;
+  background-color: #b92d35;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(20, 20, 20, 0.22),
+      transparent 18%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 82%,
+      rgba(20, 20, 20, 0.2)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 26px,
+      rgba(20, 20, 20, 0.045) 27px,
+      transparent 29px
+    );
+  border: 3px solid var(--ink);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 850ms cubic-bezier(0.72, 0, 0.22, 1),
+    filter 850ms ease;
+}
+
+.entrance-door-left {
+  left: 0;
+  border-radius: var(--door-radius) 0 0 0;
+  box-shadow: inset -10px 0 22px rgba(20, 20, 20, 0.16);
+  transform-origin: left center;
+}
+
+.entrance-door-right {
+  right: 0;
+  border-radius: 0 var(--door-radius) 0 0;
+  box-shadow: inset 10px 0 22px rgba(20, 20, 20, 0.16);
+  transform-origin: right center;
+}
+
+.entrance.is-opening .entrance-door-left {
+  filter: brightness(0.82);
+  transform: rotateY(-105deg);
+}
+
+.entrance.is-opening .entrance-door-right {
+  filter: brightness(0.82);
+  transform: rotateY(105deg);
+}
+
+.entrance-door-panel {
+  position: absolute;
+  right: 14%;
+  left: 14%;
+  display: block;
+  background: rgba(20, 20, 20, 0.055);
+  border: 2px solid #e7bd61;
+  box-shadow:
+    inset 0 0 0 4px rgba(20, 20, 20, 0.12),
+    3px 3px 0 rgba(20, 20, 20, 0.24);
+}
+
+.entrance-door-panel-top {
+  top: 24%;
+  height: 22%;
+}
+
+.entrance-door-panel-bottom {
+  bottom: 8%;
+  height: 28%;
+}
+
+.entrance-wreath {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  display: block;
+  width: clamp(66px, 8vw, 96px);
+  aspect-ratio: 1;
+  border: clamp(7px, 0.9vw, 11px) solid #176043;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #0c3d2b,
+    inset 0 0 0 2px #0c3d2b,
+    4px 5px 0 rgba(20, 20, 20, 0.25);
+  transform: translate(-50%, -50%);
+}
+
+.entrance-wreath::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 9% 33%, #ffe14a 0 2px, var(--ink) 3px, transparent 4px),
+    radial-gradient(circle at 30% 5%, #ffe14a 0 2px, var(--ink) 3px, transparent 4px),
+    radial-gradient(circle at 73% 7%, #ffe14a 0 2px, var(--ink) 3px, transparent 4px),
+    radial-gradient(circle at 96% 45%, #ffe14a 0 2px, var(--ink) 3px, transparent 4px),
+    radial-gradient(circle at 73% 91%, #ffe14a 0 2px, var(--ink) 3px, transparent 4px),
+    radial-gradient(circle at 14% 79%, #ffe14a 0 2px, var(--ink) 3px, transparent 4px);
+}
+
+.entrance-wreath::after {
+  content: "";
+  position: absolute;
+  bottom: -26%;
+  left: 50%;
+  width: 48%;
+  height: 34%;
+  background: #ffe14a;
+  clip-path: polygon(0 0, 50% 28%, 100% 0, 85% 100%, 50% 68%, 15% 100%);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  transform: translateX(-50%);
+}
+
+.entrance-handle {
+  position: absolute;
+  top: 52%;
+  display: block;
+  width: 13px;
+  height: 44px;
+  background: #e7bd61;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.35);
+  transform: translateY(-50%);
+}
+
+.entrance-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 19px;
+  height: 19px;
+  background: #ffe14a;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.entrance-door-left .entrance-handle {
+  right: 9px;
+}
+
+.entrance-door-right .entrance-handle {
+  left: 9px;
+}
+
+.entrance-frame {
+  position: absolute;
+  inset: -10px;
+  z-index: 4;
+  display: block;
+  pointer-events: none;
+  border: 8px solid #e7bd61;
+  border-radius: calc(var(--door-radius) + 10px) calc(var(--door-radius) + 10px) 0 0;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    7px 7px 0 rgba(20, 20, 20, 0.35);
+}
+
+.entrance-doorstep {
+  position: absolute;
+  right: -20px;
+  bottom: -18px;
+  left: -20px;
+  z-index: 5;
+  display: block;
+  height: 18px;
+  background: #e7bd61;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(20, 20, 20, 0.45);
+}
+
+.entrance-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.62;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fffdf8 0 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255, 253, 248, 0.8) 0 1px, transparent 1.5px);
+  background-position: 0 0, 31px 47px;
+  background-size: 83px 83px, 127px 127px;
+  animation: entrance-snowfall 10s linear infinite;
+  transition: opacity 280ms ease;
+}
+
+.entrance-heading {
+  position: absolute;
+  top: clamp(20px, 4vh, 44px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.8vh, 18px);
+  width: min(760px, calc(100% - 32px));
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity 250ms ease;
+}
+
+.entrance-kicker {
+  display: block;
+  padding: 7px 11px;
+  color: #ffe14a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  background: #123f32;
+  border: 2px solid #e7bd61;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+.entrance-title {
+  display: block;
+  color: #fffdf8;
+  font-family: var(--font-archivo), "Archivo Black", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+.entrance-instruction {
+  position: absolute;
+  bottom: clamp(22px, 4vh, 44px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 17px;
+  color: var(--ink);
+  font-size: clamp(0.74rem, 1.5vw, 0.9rem);
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  background: #ffe14a;
+  border: var(--line);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translateX(-50%);
+  transition:
+    opacity 250ms ease,
+    box-shadow 140ms ease;
+}
+
+.entrance-arrow {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 0.7;
+  transition: transform 140ms ease;
+}
+
+.entrance:not(.is-opening):hover .entrance-instruction {
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.entrance:not(.is-opening):hover .entrance-arrow {
+  transform: translateX(3px);
+}
+
+.entrance:not(.is-opening):active .entrance-instruction {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.entrance:not(.is-opening):active .entrance-arrow {
+  transform: translateX(5px);
+}
+
+.entrance.is-opening .entrance-heading,
+.entrance.is-opening .entrance-instruction,
+.entrance.is-opening .entrance-snow {
+  opacity: 0;
+}
+
 .advent-page {
   min-height: 100%;
   color: var(--ink);
@@ -536,6 +910,45 @@ a:focus-visible,
   left: 78%;
 }
 
+@media (max-height: 600px) and (orientation: landscape) {
+  .entrance {
+    --door-width: 190px;
+    --door-radius: 95px;
+    --door-height: min(300px, 74dvh);
+  }
+
+  .entrance-camera {
+    transform-origin: 50% 50%;
+  }
+
+  .entrance-doorway {
+    top: 50%;
+  }
+
+  .entrance-heading {
+    top: 50%;
+    left: 20%;
+    gap: 12px;
+    width: 30%;
+    transform: translate(-50%, -50%);
+  }
+
+  .entrance-title {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+  }
+
+  .entrance-instruction {
+    top: 50%;
+    bottom: auto;
+    left: 82%;
+    justify-content: center;
+    width: 150px;
+    white-space: normal;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+}
+
 @media (min-width: 560px) {
   .advent-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -552,6 +965,60 @@ a:focus-visible,
 @media (min-width: 1040px) {
   .advent-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@keyframes entrance-snowfall {
+  from {
+    background-position: 0 -83px, 31px -80px;
+  }
+
+  to {
+    background-position: 0 83px, 31px 174px;
+  }
+}
+
+@keyframes entrance-camera-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(7);
+  }
+}
+
+@keyframes entrance-overlay-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes entrance-content-enter {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes entrance-glow {
+  0% {
+    opacity: 0.45;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.72;
   }
 }
 
@@ -633,6 +1100,16 @@ a:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .entrance,
+  .entrance-camera,
+  .entrance-content,
+  .entrance-door,
+  .entrance-light,
+  .entrance-snow,
+  .entrance-heading,
+  .entrance-instruction,
+  .entrance-arrow,
+  .entrance-frame,
   .door,
   .btn,
   .confetti-bit,
@@ -641,6 +1118,11 @@ a:focus-visible,
   .countdown-seconds .countdown-label::before {
     transition: none;
     animation: none;
+  }
+
+  .entrance:not(.is-opening):hover .entrance-arrow,
+  .entrance:not(.is-opening):active .entrance-arrow {
+    transform: none;
   }
 
   .door:hover,

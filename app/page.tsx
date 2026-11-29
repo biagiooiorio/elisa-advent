@@ -1,5 +1,10 @@
 import CalendarApp from "@/components/CalendarApp";
+import { EntranceDoors } from "@/components/EntranceDoors";
 
 export default function Page() {
-  return <CalendarApp />;
+  return (
+    <EntranceDoors>
+      <CalendarApp />
+    </EntranceDoors>
+  );
 }
