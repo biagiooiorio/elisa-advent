@@ -52,10 +52,10 @@ export const gifts: Gift[] = [
   },
   {
     day: 8,
-    kind: "promessa",
-    sticker: "✨",
-    title: "Buono Immacolata.",
-    body: "Oggi è l'8 dicembre e gli alberi li abbiamo già fatti tutti e due, quindi si esce a vedere quelli degli altri. Questo buono vale un giro tra le luci della città: tu scegli la strada, io offro la cioccolata calda. Davanti all'albero più bello che troviamo ci scattiamo una foto. Vale stasera o in qualsiasi sera di dicembre: scrivimi «LUCI» in chat.",
+    kind: "sorpresa",
+    sticker: "📸",
+    title: "La foto che preferisco.",
+    body: "Oggi è festa, quindi niente compiti. Scrivimi «RICORDO» in chat: ti mando la foto di noi due che preferisco in assoluto, con la storia di quel giorno raccontata come la ricordo io, compresi i dettagli che tu hai sicuramente dimenticato. Poi tocca a te: mandami la tua preferita e dimmi perché.",
   },
   {
     day: 9,
