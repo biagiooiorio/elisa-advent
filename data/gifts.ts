@@ -158,9 +158,9 @@ export const gifts: Gift[] = [
   {
     day: 23,
     kind: "sorpresa",
-    sticker: "🔍",
-    title: "Tre indizi.",
-    body: "Domani è l'ultima porta e il Natale è quasi qui. Scrivimi «INDIZIO» in chat: ti mando tre indizi sul tuo regalo di Natale, uno alla volta. Hai tre tentativi per indovinare. Se ci riesci, puoi scartarlo prima di tutti gli altri regali. Se non ci riesci, nessun problema: la sorpresa resta intera.",
+    sticker: "🎯",
+    title: "Quiz su di noi.",
+    body: "Il tuo regalo di Natale lo conosci già, quindi la sorpresa di oggi è un'altra. Scrivimi «QUIZ» in chat: ti mando dieci domande su di noi, dal primo appuntamento alle cose che dico sempre. Ogni risposta giusta vale un bacio. Con dieci su dieci puoi ricaricare un buono di questo calendario che hai già usato e spenderlo di nuovo.",
   },
   {
     day: 24,
