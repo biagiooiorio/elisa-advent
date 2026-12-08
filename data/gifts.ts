@@ -53,9 +53,9 @@ export const gifts: Gift[] = [
   {
     day: 8,
     kind: "promessa",
-    sticker: "🎄",
+    sticker: "✨",
     title: "Buono Immacolata.",
-    body: "Oggi è l'8 dicembre, il giorno in cui mezza Italia tira fuori l'albero. Questo buono vale un addobbo a quattro mani: tu decidi dove va ogni pallina, io eseguo senza commentare (quasi). Se l'albero è già fatto, vale per una cosa nuova da appendere insieme. Per riscuoterlo scrivimi «ALBERO» in chat.",
+    body: "Oggi è l'8 dicembre e gli alberi li abbiamo già fatti tutti e due, quindi si esce a vedere quelli degli altri. Questo buono vale un giro tra le luci della città: tu scegli la strada, io offro la cioccolata calda. Davanti all'albero più bello che troviamo ci scattiamo una foto. Vale stasera o in qualsiasi sera di dicembre: scrivimi «LUCI» in chat.",
   },
   {
     day: 9,
